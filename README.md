@@ -57,6 +57,14 @@ Each file is opened once, read-only, with `O_NOFOLLOW` and `O_NONBLOCK` on Unix.
 
 Input is rejected (exit 2) when it has no `tools` or `mcpServers`, has an unknown top-level key, has wrong types for `tools` or `mcpServers`, has a duplicate key at any depth, nests containers deeper than 64, has a second JSON value after the first, or is not valid JSON. It is never reported as 0 tokens.
 
+## CI
+
+`.github/workflows/ci.yml` runs `bash scripts/check.sh` on every push and pull request with `permissions: contents: read`. Action versions are pinned to commit SHAs.
+
+## Dependabot
+
+`.github/dependabot.yml` checks the `gomod` and `github-actions` ecosystems weekly with a 7-day cooldown. The module has no dependencies, so only the Actions updates have anything to act on.
+
 ## Cross-model review scripts
 
 `scripts/cross-review.sh` (bash) and `scripts/cross-review.ps1` (PowerShell) send a diff to another AI provider for review. They are separate from the CLI and need provider credentials (see the header of each script).
